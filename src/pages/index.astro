@@ -93,6 +93,66 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
         </div>
       </section>
 
+      <section class="process" aria-label="The Liverpool Method workflow">
+        <div
+          class="workflow"
+          role="img"
+          aria-label="Workflow from specification to signed report. Gates: Help!, Ticket To Ride, Let It Be, Get Back, and The End. Steps: Read (John), Design (Paul), Audit (George), Execute (Paul), Verify (George), and Report (Ringo)."
+        >
+          <div class="workflow-timeline" aria-hidden="true">
+            <span>Help!</span>
+            <span>Ticket To Ride</span>
+            <span>Let It Be</span>
+            <span>Get Back</span>
+            <span>The End</span>
+          </div>
+          <div class="workflow-lane lane-john">
+            <div class="lane-label">
+              <strong>John</strong>
+              <span>reads</span>
+            </div>
+            <div class="lane-track">
+              <span class="workflow-task task-read">Read</span>
+            </div>
+          </div>
+          <div class="workflow-lane lane-paul">
+            <div class="lane-label">
+              <strong>Paul</strong>
+              <span>designs, runs</span>
+            </div>
+            <div class="lane-track">
+              <span class="workflow-task task-design">Design</span>
+              <span class="workflow-task task-execute">Execute</span>
+            </div>
+          </div>
+          <div class="workflow-lane lane-george">
+            <div class="lane-label">
+              <strong>George</strong>
+              <span>audits</span>
+            </div>
+            <div class="lane-track">
+              <span class="workflow-task task-audit">Audit</span>
+              <span class="workflow-task task-verify">Verify</span>
+            </div>
+          </div>
+          <div class="workflow-lane lane-ringo">
+            <div class="lane-label">
+              <strong>Ringo</strong>
+              <span>keeps the beat</span>
+            </div>
+            <div class="lane-track">
+              <span class="workflow-pulse" aria-hidden="true"></span>
+              <span class="workflow-task task-report">Report</span>
+            </div>
+          </div>
+          <div class="workflow-footer" aria-hidden="true">
+            <span>Specification</span>
+            <span class="workflow-connector"></span>
+            <span>Signed report</span>
+          </div>
+        </div>
+      </section>
+
       <section class="band" aria-labelledby="band-heading">
         <div class="section-heading">
           <p>Meet the band</p>
@@ -369,6 +429,159 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
     font-size: clamp(10px, 2.7vw, 14px);
   }
 
+  .process {
+    padding: 54px 24px;
+    background: #111d36;
+  }
+  .workflow {
+    --lane-label-width: 100px;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    color: #edf2ff;
+    font-size: 13px;
+  }
+  .workflow-timeline {
+    display: grid;
+    grid-template-columns: var(--lane-label-width) repeat(5, minmax(0, 1fr));
+    align-items: end;
+    height: 40px;
+    margin-bottom: 10px;
+    color: #9eafce;
+    font-size: 12px;
+    font-weight: 750;
+    text-align: center;
+  }
+  .workflow-timeline span {
+    position: relative;
+    padding-bottom: 12px;
+    white-space: nowrap;
+  }
+  .workflow-timeline span::before {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    left: 0;
+    height: 1px;
+    background: #34466d;
+    content: "";
+  }
+  .workflow-timeline span::after {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 6px);
+    width: 12px;
+    height: 12px;
+    background: #edf2ff;
+    content: "";
+    transform: rotate(45deg);
+  }
+  .workflow-timeline span:nth-child(1) { grid-column: 2; }
+  .workflow-timeline span:nth-child(2) { grid-column: 3; }
+  .workflow-timeline span:nth-child(3) { grid-column: 4; }
+  .workflow-timeline span:nth-child(4) { grid-column: 5; }
+  .workflow-timeline span:nth-child(5) { grid-column: 6; }
+  .workflow-lane {
+    min-height: 68px;
+    margin-bottom: 8px;
+    border-left: 5px solid var(--agent-color);
+    border-radius: 6px 15px 15px 6px;
+    display: grid;
+    grid-template-columns: var(--lane-label-width) minmax(0, 1fr);
+    align-items: center;
+    background: #18284a;
+  }
+  .lane-john { --agent-color: #3bd2b0; }
+  .lane-paul { --agent-color: #65adfa; }
+  .lane-george { --agent-color: #b6a1ff; }
+  .lane-ringo { --agent-color: #ffb13f; }
+  .lane-label {
+    min-width: 0;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .lane-label strong {
+    color: var(--agent-color);
+    font-size: 18px;
+    line-height: 1;
+  }
+  .lane-label span {
+    overflow: hidden;
+    color: #a4b2ce;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lane-track {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    background-image: linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 16.666667% 100%;
+  }
+  .workflow-task {
+    z-index: 1;
+    min-height: 46px;
+    margin: 0 4px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--agent-color);
+    color: #101c35;
+    font-size: 13px;
+    font-weight: 850;
+    text-align: center;
+  }
+  .task-read { grid-column: 1; }
+  .task-design { grid-column: 2; }
+  .task-audit { grid-column: 3; }
+  .task-execute { grid-column: 4; }
+  .task-verify { grid-column: 5; }
+  .task-report { grid-column: 6; }
+  .workflow-pulse {
+    position: absolute;
+    right: 18%;
+    left: 2%;
+    height: 28px;
+    background: repeating-linear-gradient(
+      to right,
+      transparent 0 9px,
+      rgba(255,177,63,.55) 9px 13px,
+      transparent 13px 20px
+    );
+    mask-image: linear-gradient(to bottom, transparent 0 30%, #000 30% 70%, transparent 70%);
+  }
+  .workflow-pulse::after {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to right,
+      transparent 0 39px,
+      #ffb13f 39px 43px,
+      transparent 43px 80px
+    );
+    content: "";
+  }
+  .workflow-footer {
+    margin: 20px 0 0 var(--lane-label-width);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #9eafce;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .workflow-connector {
+    height: 1px;
+    flex: 1;
+    background: repeating-linear-gradient(to right, #34466d 0 4px, transparent 4px 9px);
+  }
+
   .band {
     background: #1b1a17;
     color: #f7f3ea;
@@ -516,6 +729,23 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
     .actions { flex-direction: column; }
     .button { width: 100%; }
     .record { width: 250px; }
+    .process {
+      overflow-x: auto;
+      padding: 42px 16px;
+      overscroll-behavior-inline: contain;
+    }
+    .workflow {
+      --lane-label-width: 82px;
+      min-width: 520px;
+      padding-left: 0;
+      font-size: 11px;
+    }
+    .workflow-timeline { font-size: 10px; }
+    .lane-label { padding-left: 10px; }
+    .lane-label strong { font-size: 16px; }
+    .lane-label span { font-size: 9px; }
+    .workflow-task { min-height: 40px; margin: 0 2px; font-size: 11px; }
+    .workflow-footer { gap: 7px; font-size: 10px; }
     .section-heading { display: block; }
     .section-heading h2 { margin-top: 10px; font-size: 34px; }
     .role-grid { grid-template-columns: 1fr; }
