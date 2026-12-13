@@ -44,7 +44,7 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
   <body>
     <header class="nav">
       <a class="brand" href={import.meta.env.BASE_URL} aria-label="Liverpool Method home">
-        <span class="brand-mark">LM</span>
+        <span class="brand-mark">LP</span>
         <span>Liverpool Method</span>
       </a>
       <a class="nav-link" href={repositoryUrl} target="_blank" rel="noreferrer">
@@ -56,10 +56,10 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
     <main>
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> v1.0.0 · VS Code edition</p>
+          <p class="eyebrow"><span></span> v0.0.1 · VS Code edition</p>
           <h1>Turn a specification into <em>tested evidence.</em></h1>
           <p class="lede">
-            Four focused AI agents transform an FDS into a traceable test plan,
+            Four focused AI agents transform an specification into a traceable test plan,
             honest execution and a final report.
           </p>
 
@@ -84,8 +84,9 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
           <div class="record-ring"></div>
           <div class="record-label">
             <span class="label-kicker">THE METHOD</span>
-            <strong>R</strong>
-            <span class="label-sub">JOHN · PAUL · GEORGE</span>
+            <strong>LP</strong>
+            <span class="label-sub">RINGO · JOHN · PAUL · GEORGE</span>
+            <span class="label-footer">AGENTS</span>
           </div>
           <div class="record-grooves"></div>
         </div>
@@ -142,7 +143,7 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
     </main>
 
     <footer>
-      <p>Apache License 2.0 · Questions: <a href="mailto:lpmethod@gmail.com">lpmethod@gmail.com</a></p>
+      <p>Apache License 2.0 · Questions: <a href="mailto:lpmethod@gmail.com">integraition@gmail.com</a></p>
       <p>Made for clear, traceable testing.</p>
     </footer>
 
@@ -299,18 +300,26 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
     aspect-ratio: 1;
     margin-left: auto;
     border-radius: 50%;
+    animation: record-spin 18s linear infinite;
     background:
       radial-gradient(circle at 50% 50%, transparent 0 19%, rgba(255,255,255,.055) 19.5% 20%, transparent 20.5% 27%, rgba(255,255,255,.055) 27.5% 28%, transparent 28.5% 35%, rgba(255,255,255,.055) 35.5% 36%, transparent 36.5%),
       #191816;
     box-shadow: 0 28px 45px rgba(32, 28, 20, 0.16);
   }
+  @keyframes record-spin {
+    to { transform: rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .record { animation: none; }
+  }
   .record::before {
     content: "";
     position: absolute;
     inset: 50%;
-    width: 9px;
-    height: 9px;
-    border: 3px solid #191816;
+    z-index: 1;
+    width: 7px;
+    height: 7px;
+    border: 1px solid #191816;
     border-radius: 50%;
     background: #f3efe6;
     transform: translate(-50%, -50%);
@@ -323,7 +332,7 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
   }
   .record-label {
     position: absolute;
-    inset: 31%;
+    inset: 22%;
     border-radius: 50%;
     background: #d64b32;
     color: #fff;
@@ -331,17 +340,32 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 8%;
+    text-align: center;
   }
   .record-label strong {
-    margin: 2px 0 0;
+    margin: 4px 0;
     font-family: Georgia, serif;
-    font-size: 58px;
+    font-size: clamp(52px, 14vw, 82px);
     line-height: 1;
   }
-  .label-kicker, .label-sub {
-    font-size: 7px;
+  .label-kicker {
+    font-size: clamp(9px, 2.5vw, 13px);
     font-weight: 900;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.08em;
+  }
+  .label-sub, .label-footer {
+    font-weight: 900;
+    letter-spacing: 0.03em;
+  }
+  .label-sub {
+    font-size: clamp(7px, 2vw, 10px);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .label-footer {
+    margin-top: 5px;
+    font-size: clamp(10px, 2.7vw, 14px);
   }
 
   .band {
