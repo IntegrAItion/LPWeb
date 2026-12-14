@@ -212,7 +212,7 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
     <script define:vars={{ repositoryUrl }}>
       document.querySelector('#clone-button').addEventListener('click', async () => {
         const status = document.querySelector('#action-status');
-        const command = `git clone ${repositoryUrl}.git`;
+        const command = `git clone ${repositoryUrl}.git .`;
         try {
           await navigator.clipboard.writeText(command);
           status.textContent = 'Clone command copied';
