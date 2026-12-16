@@ -81,7 +81,7 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
           <p class="action-status" id="action-status" aria-live="polite"></p>
         </div>
 
-        <div class="record" aria-label="The four Liverpool Method agents">
+        <div class="record" aria-label="The four Liverpool Method agents. Drag in a circle to spin the record.">
           <div class="record-ring"></div>
           <div class="record-label">
             <span class="label-kicker">THE METHOD</span>
@@ -220,6 +220,54 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
           status.textContent = command;
         }
       });
+
+      const record = document.querySelector('.record');
+      const spinAnimation = record.getAnimations()[0];
+      const spinDuration = spinAnimation?.effect?.getComputedTiming().duration;
+      let drag = null;
+
+      record.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.button !== 0 || !spinAnimation || typeof spinDuration !== 'number') return;
+
+        const bounds = record.getBoundingClientRect();
+        const centerX = bounds.left + bounds.width / 2;
+        const centerY = bounds.top + bounds.height / 2;
+        drag = {
+          pointerId: event.pointerId,
+          centerX,
+          centerY,
+          lastAngle: Math.atan2(event.clientY - centerY, event.clientX - centerX),
+          currentTime: ((Number(spinAnimation.currentTime ?? 0) % spinDuration) + spinDuration) % spinDuration,
+        };
+        spinAnimation.pause();
+        record.setPointerCapture(event.pointerId);
+        record.classList.add('is-dragging');
+      });
+
+      record.addEventListener('pointermove', (event) => {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+
+        const angle = Math.atan2(event.clientY - drag.centerY, event.clientX - drag.centerX);
+        let angleDelta = angle - drag.lastAngle;
+        if (angleDelta > Math.PI) angleDelta -= Math.PI * 2;
+        if (angleDelta < -Math.PI) angleDelta += Math.PI * 2;
+
+        drag.lastAngle = angle;
+        const nextTime = drag.currentTime + (angleDelta / (Math.PI * 2)) * spinDuration;
+        drag.currentTime = ((nextTime % spinDuration) + spinDuration) % spinDuration;
+        spinAnimation.currentTime = drag.currentTime;
+      });
+
+      const endDrag = (event) => {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        drag = null;
+        spinAnimation.play();
+        record.classList.remove('is-dragging');
+      };
+
+      record.addEventListener('pointerup', endDrag);
+      record.addEventListener('pointercancel', endDrag);
+      record.addEventListener('lostpointercapture', endDrag);
     </script>
   </body>
 </html>
@@ -363,11 +411,15 @@ const downloadUrl = `${repositoryUrl}/archive/refs/heads/main.zip`;
     margin-left: auto;
     border-radius: 50%;
     animation: record-spin 18s linear infinite;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
     background:
       radial-gradient(circle at 50% 50%, transparent 0 19%, rgba(255,255,255,.055) 19.5% 20%, transparent 20.5% 27%, rgba(255,255,255,.055) 27.5% 28%, transparent 28.5% 35%, rgba(255,255,255,.055) 35.5% 36%, transparent 36.5%),
       #191816;
     box-shadow: 0 28px 45px rgba(32, 28, 20, 0.16);
   }
+  .record.is-dragging { cursor: grabbing; }
   @keyframes record-spin {
     to { transform: rotate(360deg); }
   }
