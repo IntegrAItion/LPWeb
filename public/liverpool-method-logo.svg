@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">The Liverpool Method spinning record logo</title>
+  <desc id="description">A black vinyl record with a red center label reading The Method, LP, Ringo, John, Paul, George, Agents.</desc>
+  <defs>
+    <radialGradient id="vinyl" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#292724"/>
+      <stop offset="0.62" stop-color="#191816"/>
+      <stop offset="1" stop-color="#10100f"/>
+    </radialGradient>
+    <radialGradient id="sheen" cx="35%" cy="22%" r="75%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset=".58" stop-color="#fff" stop-opacity=".025"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="256" cy="256" r="248" fill="url(#vinyl)"/>
+  <circle cx="256" cy="256" r="248" fill="url(#sheen)"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".075">
+    <circle cx="256" cy="256" r="96"/>
+    <circle cx="256" cy="256" r="101"/>
+    <circle cx="256" cy="256" r="136"/>
+    <circle cx="256" cy="256" r="141"/>
+    <circle cx="256" cy="256" r="176"/>
+    <circle cx="256" cy="256" r="181"/>
+    <circle cx="256" cy="256" r="226" stroke-opacity=".045"/>
+    <circle cx="256" cy="256" r="232" stroke-opacity=".045"/>
+  </g>
+  <circle cx="256" cy="256" r="163" fill="none" stroke="#fff" stroke-opacity=".16"/>
+  <circle cx="256" cy="256" r="143" fill="#d64b32"/>
+  <g fill="#fff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900">
+    <text x="256" y="201" font-size="14" letter-spacing="1">THE METHOD</text>
+    <text x="256" y="292" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="700" letter-spacing="-5">LP</text>
+    <text x="256" y="321" font-size="11" letter-spacing=".15">RINGO · JOHN · PAUL · GEORGE</text>
+    <text x="256" y="358" font-size="16" letter-spacing=".4">AGENTS</text>
+  </g>
+  <circle cx="256" cy="256" r="5" fill="#f3efe6" stroke="#191816" stroke-width="2"/>
+</svg>
